@@ -3,7 +3,7 @@ WaveRace65:
 This intends to be a spiritual successor to Waverace
 
 Aims for project:
-- Work on Windows, Linux, Mac OS, Wii U, 3DS, and web browser
+- Work on Windows, Linux, Mac OS, Wii U, 3DS, Switch2 and web browser
 - runs well hopefully and has very low requirements
 - Cross platform Online play with P2P connection.
 
@@ -18,4 +18,4 @@ To do:
 - Create jet ski model 
 - Make the camera follow the model from behind (DONE)
 - Make the model move by input instead of camera (DONE)
-- Add water
+- Add water (DONE)
