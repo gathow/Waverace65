@@ -33,9 +33,9 @@ vec3 cameraFront = vec3(0.0f, 0.0f, 1.0f);
 vec3 cameraUp    = vec3(0.0f, 1.0f,  0.0f);
 
 float playerSpeed = 0.0f;
-const float maxPlayerSpeed = 8.0f;
-const float acceleration = 0.7f;
-const float deceleration = 3.0f;
+const float maxPlayerSpeed = 7.0f;
+const float acceleration = 0.8f;
+const float deceleration = 4.0f;
 
 
 struct Vertex {
@@ -80,22 +80,34 @@ vec3 playerForward()
     return normalize(vec3(sin(playerYaw), 0.0f, cos(playerYaw)));
 }
 
-void processInput(GLFWwindow *window)
+void processInput(GLFWwindow* window)
 {
+    if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
+        glfwSetWindowShouldClose(window, true);
 
-    if(glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) glfwSetWindowShouldClose(window, true);
-    
-    vec3 forward = playerForward();
-    float turnSpeed = radians(50.0f) * deltaTime;
+    const float turnSpeed = radians(50.0f) * deltaTime;
 
-    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
-        playerSpeed = std::min(playerSpeed + acceleration * deltaTime, maxPlayerSpeed);
-            else if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
-                playerSpeed = std::max(playerSpeed - acceleration * deltaTime, -maxPlayerSpeed);
-                    else if (playerSpeed > 0.0f)
-                        playerSpeed = std::max(0.0f, playerSpeed - deceleration * deltaTime);
-    else
-        playerSpeed = std::min(0.0f, playerSpeed + deceleration * deltaTime);
+    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) {
+        playerSpeed = std::min(
+            playerSpeed + acceleration * deltaTime,
+            maxPlayerSpeed
+        );
+    } else if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) {
+        playerSpeed = std::max(
+            playerSpeed - acceleration * deltaTime,
+            -maxPlayerSpeed
+        );
+    } else if (playerSpeed > 0.0f) {
+        playerSpeed = std::max(
+            0.0f,
+            playerSpeed - deceleration * deltaTime
+        );
+    } else {
+        playerSpeed = std::min(
+            0.0f,
+            playerSpeed + deceleration * deltaTime
+        );
+    }
 
     if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
         playerYaw -= turnSpeed;
@@ -104,6 +116,7 @@ void processInput(GLFWwindow *window)
 
     playerPos += playerForward() * playerSpeed * deltaTime;
 }
+
 
 Water CreateWater(const string& textureFile, int cellsX, int cellsZ, float sizeX, float sizeZ)
 {
